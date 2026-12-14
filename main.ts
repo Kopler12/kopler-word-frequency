@@ -107,6 +107,13 @@ function lexCmp(aSt, aLen, bSt, bLen) {
   return aLen - bLen;
 }
 
+// Reviser note: the slots list is the memory of every distinct word ever
+// inserted, so this final scan touches each distinct word exactly once
+// instead of walking the whole (mostly empty) table capacity. Because
+// grow() rebuilds slots alongside the arrays, indices here are always
+// current; and since the leaderboard rejects anything that cannot beat
+// the current tenth entry before splicing, ties at the cutoff are decided
+// by the same lexicographic rule as ties inside the ten.
 // Leaderboard of at most ten [start, len, count], best first.
 const top = [];
 for (let s = 0; s < slots.length; s++) {
